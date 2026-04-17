@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Über uns — die KI/berater aus Nürnberg</title>
+  <meta name="description" content="die KI/berater: Wer wir sind, für wen wir arbeiten und wie wir KI-Systeme bauen. Kein Tool-Verkäufer — Systembauer für Arztpraxen, Kanzleien und B2B-Unternehmen." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://diekiberater.de/ueber-uns" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Über uns — die KI/berater aus Nürnberg" />
+  <meta property="og:description" content="die KI/berater: Wer wir sind, für wen wir arbeiten und wie wir KI-Systeme bauen. Kein Tool-Verkäufer — Systembauer für Arztpraxen, Kanzleien und B2B-Unternehmen." />
+  <meta property="og:image" content="https://diekiberater.de/og-image.jpg" />
+  <meta property="og:url" content="https://diekiberater.de/ueber-uns" />
+  <meta property="og:locale" content="de_DE" />
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="/llms.txt" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: hidden; width: 100%; }
+    body { font-family: 'Outfit', sans-serif; background: #fff; color: #111; line-height: 1.6; overflow-x: hidden; width: 100%; max-width: 100vw; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    :root {
+      --red: #E0002B;
+      --red-glow: rgba(224,0,43,0.15);
+      --dark: #111;
+      --grey: #f7f7f7;
+      --border: #ebebeb;
+      --muted: #666;
+      --light: #aaa;
+    }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 32px; }
+    .section { padding: 104px 0; }
+    .section-sm { padding: 64px 0; }
+
+    .logo-mark {
+      display: inline-flex; align-items: baseline; gap: 0;
+      font-family: 'Outfit', sans-serif; line-height: 1;
+      letter-spacing: -0.01em;
+    }
+    .logo-mark .l-dot { color: var(--red); margin-right: 6px; font-size: 0.65em; }
+    .logo-mark .l-die { color: #888; font-weight: 300; }
+    .logo-mark .l-ki  { color: #111; font-weight: 800; }
+    .logo-mark .l-slash { color: var(--red); font-weight: 400; }
+    .logo-mark .l-ber { color: #555; font-weight: 300; }
+
+    nav {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 32px; height: 66px;
+      display: flex; align-items: center;
+    }
+    .nav-inner { max-width: 1100px; width: 100%; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo-wrap .logo-mark { font-size: 1.1rem; }
+    .nav-links { display: flex; align-items: center; gap: 4px; list-style: none; }
+    .nav-links a { font-size: 0.875rem; font-weight: 500; color: var(--muted); padding: 7px 14px; border-radius: 8px; transition: color .2s, background .2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--dark); background: var(--grey); }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 24px; border-radius: 8px;
+      font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 0.875rem;
+      cursor: pointer; transition: all .2s; border: none;
+    }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-red:hover { background: #c00025; transform: translateY(-1px); box-shadow: 0 6px 24px var(--red-glow); }
+    .btn-outline { background: transparent; color: var(--dark); border: 1.5px solid var(--border); }
+    .btn-outline:hover { border-color: #bbb; background: var(--grey); }
+    .btn-lg { padding: 14px 30px; font-size: 0.95rem; border-radius: 10px; }
+    .burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .burger span { width: 22px; height: 2px; background: var(--dark); border-radius: 2px; display: block; }
+    #mobile-menu { display: none; position: fixed; top: 66px; left: 0; right: 0; background: #fff; border-bottom: 1px solid var(--border); padding: 20px 32px; z-index: 999; }
+    #mobile-menu.open { display: block; }
+    #mobile-menu ul { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+    #mobile-menu a { font-size: 0.95rem; font-weight: 500; color: var(--dark); }
+
+    /* HERO */
+    .hero {
+      position: relative; overflow: hidden;
+      padding: 80px 0 72px; background: #fff;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -120px; right: -100px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(224,0,43,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner { position: relative; z-index: 1; }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--grey); border: 1px solid var(--border);
+      border-radius: 100px; padding: 6px 16px 6px 10px;
+      font-size: 0.78rem; font-weight: 600; color: var(--muted);
+      margin-bottom: 32px;
+    }
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 800; line-height: 1.06;
+      letter-spacing: -0.02em; color: var(--dark);
+      margin-bottom: 20px; max-width: 700px;
+    }
+    .hero-sub {
+      font-size: 1.05rem; font-weight: 400; color: var(--muted);
+      max-width: 580px; line-height: 1.75;
+    }
+
+    /* BREADCRUMB */
+    .breadcrumb { font-size: 0.8rem; color: var(--light); margin-bottom: 24px; }
+    .breadcrumb a { color: var(--light); transition: color .2s; }
+    .breadcrumb a:hover { color: var(--red); }
+    .breadcrumb span { margin: 0 8px; }
+
+    /* SECTION LABELS */
+    .section-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--red); display: block; margin-bottom: 12px; }
+    .section-title { font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 800; letter-spacing: -0.02em; color: var(--dark); margin-bottom: 14px; line-height: 1.1; }
+    .section-sub { font-size: 1rem; color: var(--muted); max-width: 540px; margin-bottom: 56px; line-height: 1.7; }
+
+    /* TEXT SECTION */
+    .text-section { padding: 80px 0; }
+    .text-inner { max-width: 780px; }
+    .text-inner p { font-size: 1rem; color: var(--muted); line-height: 1.8; margin-bottom: 18px; }
+    .text-inner p:last-child { margin-bottom: 0; }
+
+    /* THINKING CARDS */
+    .think-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 48px; }
+    .think-card {
+      background: var(--grey); border-radius: 16px; padding: 36px 28px;
+      border: 1px solid var(--border);
+      position: relative; overflow: hidden; transition: transform .2s, box-shadow .2s;
+    }
+    .think-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform .3s;
+    }
+    .think-card:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(0,0,0,0.07); }
+    .think-card:hover::before { transform: scaleX(1); }
+    .think-card h3 { font-size: 1rem; font-weight: 700; color: var(--dark); margin-bottom: 10px; }
+    .think-card p { font-size: 0.875rem; color: var(--muted); line-height: 1.65; }
+
+    /* BASIS SECTION */
+    .basis-section { background: var(--dark); padding: 80px 0; }
+    .basis-section .section-label { color: rgba(224,0,43,0.8); }
+    .basis-section .section-title { color: #fff; }
+    .basis-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; margin-top: 48px; }
+    .basis-detail { font-size: 0.875rem; color: #666; line-height: 1.9; }
+    .basis-detail strong { color: #999; font-weight: 600; }
+    .basis-detail a { color: #666; transition: color .2s; }
+    .basis-detail a:hover { color: #ccc; }
+    .basis-item { display: flex; gap: 14px; margin-bottom: 16px; align-items: flex-start; }
+    .basis-icon { font-size: 1rem; flex-shrink: 0; margin-top: 2px; }
+
+    /* CROSSLINKS */
+    .crosslinks-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+      margin-top: 48px;
+    }
+    .crosslink-card {
+      background: #fff; border-radius: 16px; padding: 32px 28px;
+      border: 1px solid var(--border); transition: transform .2s, box-shadow .2s, border-color .2s;
+      position: relative; overflow: hidden;
+    }
+    .crosslink-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: var(--red); transform: scaleX(0); transform-origin: left;
+      transition: transform .3s ease;
+    }
+    .crosslink-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.08); border-color: #ddd; }
+    .crosslink-card:hover::before { transform: scaleX(1); }
+    .crosslink-card h3 { font-size: 1rem; font-weight: 700; color: var(--dark); margin-bottom: 8px; }
+    .crosslink-card p { font-size: 0.875rem; color: var(--muted); line-height: 1.65; margin-bottom: 18px; }
+    .crosslink-card a { font-size: 0.82rem; font-weight: 700; color: var(--red); display: inline-flex; align-items: center; gap: 5px; }
+
+    /* CTA */
+    .cta-section { background: var(--grey); padding: 104px 0; }
+    .cta-box {
+      background: var(--dark); border-radius: 24px; padding: 80px 64px;
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .cta-box::before {
+      content: ''; position: absolute; top: -100px; right: -100px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(224,0,43,0.12) 0%, transparent 70%);
+    }
+    .cta-box::after {
+      content: ''; position: absolute; bottom: -80px; left: -80px;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(224,0,43,0.06) 0%, transparent 70%);
+    }
+    .cta-box > * { position: relative; z-index: 1; }
+    .cta-box .section-label { color: rgba(255,255,255,0.4); margin-bottom: 16px; }
+    .cta-box h2 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; color: #fff; letter-spacing: -0.02em; margin-bottom: 14px; }
+    .cta-box p { font-size: 1rem; color: #777; margin-bottom: 40px; max-width: 560px; margin-left: auto; margin-right: auto; }
+    .cta-note { font-size: 0.78rem; color: #555; margin-top: 16px; }
+
+    /* FOOTER */
+    footer { background: #0a0a0a; padding: 64px 0 32px; border-top: 1px solid rgba(255,255,255,0.05); }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 56px; margin-bottom: 56px; }
+    .footer-logo-sub { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #444; margin-top: 4px; padding-top: 8px; border-top: 1px solid #222; }
+    .footer-desc { font-size: 0.85rem; color: #555; line-height: 1.7; margin: 16px 0; }
+    .footer-mail a { font-size: 0.85rem; color: #666; transition: color .2s; }
+    .footer-mail a:hover { color: #fff; }
+    .footer-col h4 { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #fff; margin-bottom: 16px; }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 10px; }
+    .footer-col a { font-size: 0.85rem; color: #555; transition: color .2s; }
+    .footer-col a:hover { color: #fff; }
+    .footer-bottom { border-top: 1px solid #1a1a1a; padding-top: 24px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .footer-bottom p, .footer-bottom a { font-size: 0.78rem; color: #444; }
+    .footer-bottom a:hover { color: #888; }
+
+    .fade-up { opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 960px) {
+      .think-grid { grid-template-columns: 1fr 1fr; }
+      .crosslinks-grid { grid-template-columns: 1fr 1fr; }
+      .basis-grid { grid-template-columns: 1fr; gap: 40px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding: 48px 0 40px; }
+      .hero h1 { font-size: 2rem; }
+      .container { padding: 0 20px; }
+      .section { padding: 64px 0; }
+      .think-grid { grid-template-columns: 1fr; }
+      .crosslinks-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .cta-box { padding: 48px 24px; }
+      .nav-links, .nav-cta { display: none; }
+      .burger { display: flex; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="nav-logo-wrap">
+      <div class="logo-mark">
+        <span class="l-dot">●</span>
+        <span class="l-die">die </span>
+        <span class="l-ki">KI</span>
+        <span class="l-slash">/</span>
+        <span class="l-ber">berater</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/business-os">Business OS</a></li>
+      <li><a href="/branchen">Branchen</a></li>
+      <li><a href="/systeme">Systeme</a></li>
+      <li><a href="/blog">Blog</a></li>
+      <li><a href="/kontakt">Kontakt</a></li>
+    </ul>
+    <a href="https://calendly.com/diekiberater/system-potenzial" target="_blank" rel="noopener" class="btn btn-red nav-cta">System prüfen</a>
+    <div class="burger" id="burger"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<div id="mobile-menu">
+  <ul>
+    <li><a href="/business-os">Business OS</a></li>
+    <li><a href="/branchen">Branchen</a></li>
+    <li><a href="/systeme">Systeme</a></li>
+    <li><a href="/blog">Blog</a></li>
+    <li><a href="/kontakt">Kontakt</a></li>
+    <li><a href="https://calendly.com/diekiberater/system-potenzial" target="_blank" rel="noopener" class="btn btn-red" style="display:inline-flex;margin-top:8px">System prüfen</a></li>
+  </ul>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="breadcrumb"><a href="/">Startseite</a><span>›</span> Über uns</div>
+      <div class="hero-eyebrow">Nürnberg · seit 2026 · DACH</div>
+      <h1>Wir bauen Systeme. Nicht Slides.</h1>
+      <p class="hero-sub">die KI/berater ist keine klassische Beratung. Wir konzipieren, bauen und betreiben KI-Systeme, die echte Prozesse übernehmen — branchenspezifisch, messbar, dauerhaft.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GRÜNDER -->
+<section style="padding: 56px 0; background: var(--grey);">
+  <div class="container">
+    <div class="fade-up" style="display:flex;align-items:center;gap:40px;flex-wrap:wrap;">
+      <div style="width:180px;height:180px;border-radius:50%;overflow:hidden;flex-shrink:0;border:4px solid var(--red);box-shadow:0 8px 32px rgba(224,0,43,0.15);">
+        <img src="/erkut.jpeg" alt="Erkut Akkaya – Gründer die KI/berater" style="width:100%;height:100%;object-fit:cover;object-position:center top;" />
+      </div>
+      <div style="flex:1;min-width:280px;">
+        <span class="section-label">Gründer</span>
+        <h2 style="font-size:1.8rem;font-weight:800;margin-bottom:12px;">Erkut Akkaya</h2>
+        <p style="font-size:1rem;color:var(--muted);line-height:1.8;margin-bottom:12px;">Hinter die KI/berater steht Erkut Akkaya — Inhaber von die mediaberater, einer Werbeagentur aus Nürnberg mit über 9 Jahren Erfahrung im Aufbau digitaler Sichtbarkeit, Anfragen und Kundenprozesse.</p>
+        <p style="font-size:1rem;color:var(--muted);line-height:1.8;margin-bottom:16px;">Ergänzend dazu läuft die Weiterbildung zum Betrieblichen KI-Beauftragten (IHK) — um den Einsatz von KI in Unternehmen auch rechtlich, organisatorisch und ethisch fundiert zu begleiten.</p>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;">
+          <a href="https://www.linkedin.com/company/die-kiberater" target="_blank" rel="noopener" style="font-size:0.85rem;font-weight:600;color:var(--red);">LinkedIn →</a>
+          <a href="mailto:hallo@diekiberater.de" style="font-size:0.85rem;font-weight:600;color:var(--muted);">hallo@diekiberater.de</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PERSÖNLICHER BLOCK -->
+<section style="padding: 72px 0;">
+  <div class="container">
+    <div style="max-width: 780px;" class="fade-up">
+      <h2 style="font-size: 2rem; font-weight: 900; line-height: 1.15; margin-bottom: 24px;">Ich bin Erkut. Ich baue Systeme die funktionieren.</h2>
+      <p style="font-size: 1.05rem; color: var(--muted); line-height: 1.85; margin-bottom: 18px;">Seit 10 Jahren arbeite ich mit Unternehmen aus der Region — als Agentur, als Berater, als jemand der selbst umsetzt. Ich habe gesehen wie viele gute Betriebe täglich Anfragen verlieren, Telefone klingeln lassen und Leads vergessen — nicht weil sie schlecht sind, sondern weil niemand ihre Prozesse je sauber aufgebaut hat.</p>
+      <p style="font-size: 1.05rem; color: var(--muted); line-height: 1.85; margin-bottom: 18px;">Die KI<span style="color:#E0002B;font-weight:700">/</span>berater ist meine Antwort darauf. Kein Beratungsreport den du in die Schublade legst. Kein Tool das du alleine durchblicken musst. Ein System das läuft — während du arbeitest.</p>
+      <p style="font-size: 1.05rem; color: var(--muted); line-height: 1.85;">Ich sitze in Nürnberg. Meine Kunden sind in der DACH-Region. Ich nehme nur Projekte an bei denen ich überzeugt bin dass es funktioniert.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WAS WIR TUN -->
+<section class="text-section" style="background: #fff;">
+  <div class="container">
+    <span class="section-label">Was wir tun</span>
+    <h2 class="section-title">Kein Berater. Ein Systembauer.</h2>
+    <div class="text-inner fade-up">
+      <p>Wir bauen Business Operating Systems — vernetzte KI-Module, die Ihren Betrieb automatisieren.</p>
+      <p>Nicht einzelne Tools. Nicht Beratungsberichte. Ein System, das täglich für Sie arbeitet.</p>
+      <p>Unsere Kunden sind Arztpraxen, Rechtsanwälte, Steuerberater, Immobilienmakler und B2B-Betriebe im DACH-Raum.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WIE WIR DENKEN -->
+<section class="section">
+  <div class="container">
+    <span class="section-label">Wie wir denken</span>
+    <h2 class="section-title">Drei Grundsätze.</h2>
+    <div class="think-grid">
+      <div class="think-card fade-up">
+        <h3>System statt Tool</h3>
+        <p>Ein einzelnes KI-Tool löst ein Problem. Ein System eliminiert eine Problemklasse.</p>
+      </div>
+      <div class="think-card fade-up">
+        <h3>Betrieb statt Theorie</h3>
+        <p>Wir nutzen dieselben Systeme, die wir für Kunden bauen — in unserem eigenen Betrieb.</p>
+      </div>
+      <div class="think-card fade-up">
+        <h3>Messbar statt vage</h3>
+        <p>Jedes System hat KPIs. Wenn wir nicht messen können, was es bringt, bauen wir es anders.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- UNSERE BASIS -->
+<section class="basis-section">
+  <div class="container">
+    <span class="section-label">Unsere Basis</span>
+    <h2 class="section-title" style="color:#fff;">Nürnberg. DACH. Klar verankert.</h2>
+    <div class="basis-grid">
+      <div>
+        <div class="basis-item fade-up">
+          <span class="basis-icon">📍</span>
+          <div class="basis-detail">
+            <strong>Adresse</strong><br/>
+            Königstraße 56<br/>
+            90402 Nürnberg, Bayern
+          </div>
+        </div>
+        <div class="basis-item fade-up">
+          <span class="basis-icon">✉</span>
+          <div class="basis-detail">
+            <strong>E-Mail</strong><br/>
+            <a href="mailto:hallo@diekiberater.de">hallo@diekiberater.de</a>
+          </div>
+        </div>
+        <div class="basis-item fade-up">
+          <span class="basis-icon">☎</span>
+          <div class="basis-detail">
+            <strong>Telefon</strong><br/>
+            <a href="tel:+499112530841">+49 911 2530841</a>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="basis-item fade-up">
+          <span class="basis-icon">🌍</span>
+          <div class="basis-detail">
+            <strong>Markt</strong><br/>
+            Deutschland, Österreich, Schweiz
+          </div>
+        </div>
+        <div class="basis-item fade-up">
+          <span class="basis-icon">🔗</span>
+          <div class="basis-detail">
+            <strong>Verbunden mit</strong><br/>
+            <a href="https://die-mediaberater.de" target="_blank" rel="noopener">die mediaberater (die-mediaberater.de)</a><br/>
+            Gleiche Inhaberschaft
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CROSSLINKS -->
+<section class="section" style="background: var(--grey);">
+  <div class="container">
+    <span class="section-label">Zugehörige Seiten</span>
+    <h2 class="section-title">Weiterlesen.</h2>
+    <div class="crosslinks-grid">
+      <div class="crosslink-card fade-up">
+        <h3>Das Business OS</h3>
+        <p>Wie alle 9 Systeme als ein vernetztes Betriebsmodell zusammenarbeiten.</p>
+        <a href="/business-os">Das Business OS ansehen →</a>
+      </div>
+      <div class="crosslink-card fade-up">
+        <h3>Für Ihre Branche</h3>
+        <p>Branchenspezifisch konfiguriert — für Arztpraxen, Kanzleien, Steuerberater, Makler und KMU.</p>
+        <a href="/branchen">Für Ihre Branche →</a>
+      </div>
+      <div class="crosslink-card fade-up">
+        <h3>Erstgespräch buchen</h3>
+        <p>30 Minuten. Kostenlos. Sie wissen danach, ob und wie wir Ihnen helfen können.</p>
+        <a href="/kontakt">Erstgespräch buchen →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-box">
+      <span class="section-label">Direkt sprechen</span>
+      <h2>Sprechen wir. 30 Minuten reichen für einen klaren Überblick.</h2>
+      <p>Kein Pitch, keine Agenda. Wir analysieren Ihre Situation und zeigen Ihnen, wo KI-Systeme bei Ihnen echten Hebel haben — oder auch nicht.</p>
+      <a href="https://calendly.com/diekiberater/system-potenzial" target="_blank" rel="noopener" class="btn btn-red btn-lg">Jetzt Gespräch buchen</a>
+      <p class="cta-note">Kostenlos · Unverbindlich · hallo@diekiberater.de</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="logo-mark" style="font-size:1.1rem;">
+          <span class="l-dot">●</span>
+          <span class="l-die" style="color:#666;">die </span>
+          <span class="l-ki" style="color:#fff;">KI</span>
+          <span class="l-slash">/</span>
+          <span class="l-ber" style="color:#666;">berater</span>
+        </div>
+        <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#444;margin-top:4px;padding-top:8px;border-top:1px solid #222;">KI Beratungsagentur Nürnberg</div>
+        <p class="footer-desc">Wir bauen Business Operating Systems für Arztpraxen, Kanzleien, Steuerkanzleien und weitere Branchen im DACH-Raum. Basis: Nürnberg, Bayern.</p>
+        <div class="footer-mail"><a href="mailto:hallo@diekiberater.de">hallo@diekiberater.de</a></div>
+        <a href="https://omr.com/de/reviews/service/dieki-berater" target="_blank" rel="noopener" style="display:inline-block;margin-top:18px;transition:opacity .2s;" title="OMR Reviews ProudPartner">
+          <img src="/omr-proudpartner.svg" alt="OMR Reviews ProudPartner Badge" style="height:170px;width:auto;" />
+        </a>
+      </div>
+      <div class="footer-col">
+        <h4>Systeme</h4>
+        <ul>
+          <li><a href="/ki-sichtbarkeitssystem">KI<span style="color:#E0002B;font-weight:700">/</span>GEO-Sichtbarkeit</a></li>
+          <li><a href="/ki-vertriebssystem">KI<span style="color:#E0002B;font-weight:700">/</span>Vertrieb</a></li>
+          <li><a href="/ki-frontoffice">KI<span style="color:#E0002B;font-weight:700">/</span>Frontoffice</a></li>
+          <li><a href="/ki-kampagnensystem">KI<span style="color:#E0002B;font-weight:700">/</span>Kampagnen</a></li>
+          <li><a href="/ki-redaktionssystem">KI<span style="color:#E0002B;font-weight:700">/</span>Redaktion</a></li>
+          <li><a href="/ki-bewertungssystem">KI<span style="color:#E0002B;font-weight:700">/</span>Bewertungen</a></li>
+          <li><a href="/ki-onboarding">KI<span style="color:#E0002B;font-weight:700">/</span>Onboarding</a></li>
+          <li><a href="/ki-backoffice">KI<span style="color:#E0002B;font-weight:700">/</span>Backoffice</a></li>
+          <li><a href="/ki-analytics">KI<span style="color:#E0002B;font-weight:700">/</span>Analytics</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="/">Startseite</a></li>
+          <li><a href="/business-os">Business OS</a></li>
+          <li><a href="/branchen">Branchen</a></li>
+          <li><a href="/systeme">Systeme</a></li>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/kontakt">Kontakt</a></li>
+          <li><a href="/#faq">FAQ</a></li>
+          <li><a href="/ki-check">KI-Sichtbarkeits-Check (kostenlos)</a></li>
+        </ul>
+        <div style="margin-top:24px;font-size:0.78rem;color:#444;line-height:1.7;">
+          Königstraße 56<br/>90402 Nürnberg<br/>Bayern · Deutschland
+        </div>
+      </div>
+    </div>
+        <div style="text-align:center;padding-top:16px;"><a href="javascript:void(0)" onclick="dkbOpenCookieSettings()" style="font-size:0.78rem;color:#444;cursor:pointer;transition:color .2s;" onmouseover="this.style.color='#888'" onmouseout="this.style.color='#444'">Cookie-Einstellungen</a></div>
+    <div class="footer-bottom">
+      <p>● die KI<span style="color:#E0002B;font-weight:700">/</span>berater · © 2026 · Nürnberg, Bayern</p>
+      <p><a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* Mobile Nav */
+  const burger = document.getElementById('burger');
+  if (burger) burger.addEventListener('click', () => document.getElementById('mobile-menu').classList.toggle('open'));
+  document.querySelectorAll('#mobile-menu a').forEach(a => a.addEventListener('click', () => document.getElementById('mobile-menu').classList.remove('open')));
+
+  /* Scroll Animations */
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+</script>
+
+<script src="/cookie-consent.js"></script>
+</body>
+</html>
